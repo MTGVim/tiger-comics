@@ -89,7 +89,7 @@ tiger-comics render page.py -o out --json
 
 `doctor`는 변환 도구를 찾고 한글이 든 시험 컷을 그려 봅니다.
 
-모든 하위 명령은 `--json`을 지원합니다. 표준 출력에 JSON 객체 하나를 쓰고 나머지 출력은 표준 오류로 보냅니다. `render`의 `files`에는 저장한 이미지와 SVG, HTML의 절대 경로가, `warnings`에는 확인할 컷이 들어갑니다. 실패하면 `error.message`와 `error.hint`를 확인하세요. 종료 코드는 성공 0, 입력 오류 2, 변환 도구 오류 3, 대본 실행 오류 4, 사용자 중단 130입니다.
+모든 하위 명령은 `--json`을 지원합니다. 표준 출력에 JSON 객체 하나를 쓰고 나머지 출력은 표준 오류로 보냅니다. `render`의 `files`에는 대표 이미지(WebP, 없으면 PNG)와 SVG, HTML의 절대 경로가, `warnings`에는 확인할 컷이 들어갑니다. 실패하면 `error.message`와 `error.hint`를 확인하세요. 종료 코드는 성공 0, 입력 오류 2, 변환 도구 오류 3, 대본 실행 오류 4, 사용자 중단 130입니다.
 
 ## 제거
 
