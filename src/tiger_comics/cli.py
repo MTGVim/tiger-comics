@@ -18,7 +18,7 @@ import diagrams  # noqa: F401  대본 폴더에 같은 이름의 파일이 있�
 import direction  # noqa: F401
 from tkchar.drawing import COATS, MOODS, OPTIONS, POSES, PROPS, VIEWS, WEAR, actor, sheet
 
-HTML_MODULES = {"lesson", "collection", "gallery"}
+HTML_MODULES = {"collection", "gallery"}
 INSTALL = (
     "macOS는 brew install librsvg, Ubuntu·Debian은 sudo apt install librsvg2-bin으로 설치하세요."
 )
@@ -72,6 +72,12 @@ def parser():
     character.add_argument("--pose", choices=POSES, default="stand", help="자세 (기본 stand)")
     character.add_argument("--wear", choices=list(WEAR), default="", help="옷")
     character.add_argument("--held", choices=list(PROPS), default="", help="손에 든 소품")
+    studio = command(
+        "studio",
+        "표정과 옷, 손 위치를 바꿔 보는 HTML 작업실 저장",
+        "tiger-comics studio -o studio.html",
+    )
+    studio.add_argument("-o", "--output", type=Path, required=True, help="새 HTML 경로")
     return app
 
 
@@ -141,7 +147,7 @@ def render(args):
         except ModuleNotFoundError as exc:
             hint = "대본의 import를 확인하세요."
             if exc.name in HTML_MODULES:
-                hint = "HTML 심화편과 갤러리는 지원하지 않습니다. comic.save로 이미지를 저장하세요."
+                hint = "단편집과 갤러리는 지원하지 않습니다. comic.save로 이미지를 저장하세요."
             raise Failure(script_error(exc, path), hint, 4) from exc
         except SystemExit as exc:
             if exc.code not in (None, 0):
@@ -158,8 +164,8 @@ def render(args):
             "save로 저장한 만화가 없습니다. 대본이 직접 쓴 파일은 이 목록에 나오지 않습니다."
         )
     files = [
-        {"image": str(Path(image).absolute()), "source": str(Path(svg).absolute())}
-        for image, svg in comic.OUTPUTS
+        {kind: str(Path(path).absolute()) for kind, path in saved.items()}
+        for saved in comic.OUTPUTS
     ]
     # 저장한 경로는 엔진이 이미 출력했다.
     return {"files": files, "warnings": issues}, ["경고 · " + issue for issue in issues]
@@ -191,12 +197,30 @@ def character(args):
     return {"files": [{"source": str(path)}]}, [str(path)]
 
 
+def studio(args):
+    from tkchar.studio import studio as build  # 그림을 미리 그리느라 불러오는 데 시간이 걸린다.
+
+    path = args.output.expanduser().absolute()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        build(path)
+    except (OSError, ValueError) as exc:
+        invalid(f"작업실을 저장하지 못했습니다 ({exc}).", "아직 없는 새 .html 경로를 지정하세요.")
+    return {"files": [{"html": str(path)}]}, [str(path)]
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     as_json = "--json" in argv
     try:
         args = parser().parse_args(argv)
-        run = {"doctor": doctor, "check": check, "render": render, "character": character}
+        run = {
+            "doctor": doctor,
+            "check": check,
+            "render": render,
+            "character": character,
+            "studio": studio,
+        }
         # JSON을 요청하면 엔진과 대본의 출력은 표준 오류로 보낸다.
         with redirect_stdout(sys.stderr if as_json else sys.stdout):
             result, lines = run[args.command](args)

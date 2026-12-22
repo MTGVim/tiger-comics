@@ -60,7 +60,7 @@ class Cli(unittest.TestCase):
         code, result = run("render", self.page("x = 1\nraise ValueError('넘침')\n"))
         self.assertEqual(code, 4)
         self.assertIn("넘침 (page.py:2)", result["error"]["message"])
-        code, result = run("render", self.page("from lesson import lesson\n"))
+        code, result = run("render", self.page("from gallery import gallery\n"))
         self.assertEqual(code, 4)
         self.assertIn("comic.save", result["error"]["hint"])
 
@@ -85,6 +85,22 @@ class Cli(unittest.TestCase):
         self.assertEqual(target.read_bytes(), before)
         self.assertEqual(run("character", "tom", "-o", self.dir / "tom.png")[0], 2)
         self.assertIn("tobi", run("character", "--list")[1]["name"])
+
+    def test_studio_is_one_file_and_keeps_existing_files(self):
+        target = self.dir / "studio.html"
+        self.assertEqual(run("studio", "-o", target)[0], 0)
+        before = target.read_text(encoding="utf-8")
+        self.assertIn('id="sample"', before)
+        self.assertNotRegex(before, r'<(?:script|link|img)[^>]+(?:src|href)="https?:')
+        self.assertEqual(run("studio", "-o", target)[0], 2)
+        self.assertEqual(target.read_text(encoding="utf-8"), before)
+        self.assertEqual(run("studio", "-o", self.dir / "studio.txt")[0], 2)
+
+    @unittest.skipUnless(shutil.which("rsvg-convert"), "rsvg-convert 필요")
+    def test_lesson_html_is_reported(self):
+        code, result = run("render", EXAMPLES / "quicksort.py", "-o", self.dir)
+        self.assertEqual(code, 0)
+        self.assertIn({"html": str(self.dir / "quicksort.html")}, result["files"])
 
 
 if __name__ == "__main__":

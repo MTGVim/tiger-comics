@@ -2,6 +2,8 @@
 
 기본 인물 한 명의 세 방향 시트는 `tiger-comics character`로 만듭니다. 새 인물이나 여러 명을 그릴 때는 아래처럼 `cast_sheet.py`를 쓰고 `tiger-comics render cast_sheet.py -o out`으로 실행합니다. 시트에서는 360×360 칸의 얼굴 중심을 (180,180)으로 맞춥니다.
 
+작업실(`tiger-comics studio -o studio.html`)에서 복사한 `actor(...)` 코드도 같은 인수를 씁니다. 새 인물의 `person(...)`까지 그대로 대본에 붙여 넣을 수 있습니다.
+
 ```python
 from pathlib import Path
 from tigerchar import actor, person, sheet

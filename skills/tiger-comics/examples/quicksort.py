@@ -13,6 +13,7 @@ from diagrams import (
     number_line,
     tree,
 )
+from lesson import lesson
 
 TITLE = "퀵정렬과 사라진 4번"
 LILAC = "#ebe1fa"
@@ -261,3 +262,33 @@ chance = [
 
 if __name__ == "__main__":
     save("quicksort", TITLE, sorting + cost + depth + chance, paper=PAPER)
+    lesson(
+        "quicksort.html",
+        TITLE,
+        [
+            (
+                "번호표 여섯 장을 순서대로",
+                sorting,
+                "4를 빼고 3, 1, 2와 6, 5로 나눕니다. 각 줄에서 2와 5를 기준으로 정렬하고 4를 가운데 놓습니다.",
+                [],
+            ),
+            (
+                "똑같은 여섯 장인데 8번과 15번",
+                cost,
+                "피벗과 비교한 횟수는 균형 있게 나누면 5+2+1번, 매번 최솟값을 고르면 5+4+3+2+1번입니다.",
+                [
+                    (
+                        "왜 층 수에 로그가 나올까?",
+                        depth,
+                        "16을 2로 네 번 나누면 1입니다. 균형 분할에는 로그만큼의 층이 생기고 한 층에서 최대 n장만 처리합니다.",
+                    ),
+                    (
+                        "무작위로 뽑아도 빠른 이유는?",
+                        chance,
+                        "균등하게 고르면 절반 이상의 확률로 각 줄은 4분의 3 이하로 줄어듭니다. 기대 시간은 O(n log n), 최악은 O(n²)입니다.",
+                    ),
+                ],
+            ),
+        ],
+        paper=PAPER,
+    )

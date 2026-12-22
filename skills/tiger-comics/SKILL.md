@@ -1,6 +1,6 @@
 ---
 name: tiger-comics
-description: "한국어 대본과 배역을 정하고 4컷 만화, 세로 웹툰, 개념 설명 만화를 코드로 그려 무손실 WebP와 PNG로 저장합니다. 만화 캐릭터의 옷, 표정과 소품을 바꾸거나 세 방향 시트를 만들 때도 씁니다."
+description: "한국어 대본과 배역을 정하고 4컷 만화, 세로 웹툰, 개념 설명 만화를 코드로 그려 무손실 WebP와 PNG로 저장합니다. 만화 캐릭터의 옷, 표정과 소품을 바꾸거나 세 방향 시트와 캐릭터 작업실을 만들 때도 씁니다."
 ---
 
 # tiger-comics
@@ -38,6 +38,12 @@ tiger-comics doctor --json
 ```sh
 tiger-comics character --list
 tiger-comics character tom --wear hood --held camera -o tom.svg
+```
+
+사용자가 모습을 직접 고르고 싶어 하면 작업실을 만들어 경로를 전달합니다. 브라우저에서 고른 뒤 복사한 코드를 받아 대본에 넣습니다.
+
+```sh
+tiger-comics studio -o studio.html
 ```
 
 새 인물이나 여러 자세를 한 장에 그릴 때는 [캐릭터 사전](references/characters.md)의 대본을 `render`로 실행합니다. 같은 인물을 다시 쓰려면 속성을 유지하고 표정과 소품만 바꿉니다. 뒷모습에서는 꼬리와 긴 머리가 가려지는지 확인합니다.

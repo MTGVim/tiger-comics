@@ -8,6 +8,7 @@ from tokenize import open as open_source
 
 import comic
 import direction
+import lesson
 import diagrams
 from tkchar.gesture import check_hands
 
@@ -164,6 +165,7 @@ def report(path):
             and isfunction(value)
             and value.__module__ == direction.__name__
         },
+        "lesson": {"lesson": lesson.lesson},
     }
     modules, names, imports = {}, {}, set()
     for node in tree.body:
@@ -194,6 +196,7 @@ def report(path):
                             imports.add(name)
 
     calls, cuts, shapes = Counter(), Counter(), Counter()
+    has_lesson = False
     errors = []
     positions = Counter()
     for node in nodes:
@@ -228,6 +231,8 @@ def report(path):
                     positions["?"] += 1
                 else:
                     positions[parameters[key].default] += 1
+        if module == "lesson":
+            has_lesson = True
         for key, counts in (("cut", cuts), ("shape", shapes)):
             if key not in parameters:
                 continue
@@ -252,7 +257,7 @@ def report(path):
     summary = (
         f"direction import: {', '.join(sorted(imports)) or '-'}"
         f" | 호출: {counts_text(calls)} | cut: {counts_text(cuts)}"
-        f" | shape: {counts_text(shapes)}"
+        f" | shape: {counts_text(shapes)} | lesson: {'예' if has_lesson else '미확인'}"
     )
     if positions:
         summary += f" | caption: {counts_text(positions)}"

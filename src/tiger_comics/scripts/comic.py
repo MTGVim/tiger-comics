@@ -487,7 +487,7 @@ class MissingTool(RuntimeError):
     """필수 변환 도구가 없을 때 CLI가 환경 오류로 구분한다."""
 
 
-OUTPUTS = []  # 이번 실행에서 저장한 만화. CLI의 결과 목록에 쓴다.
+OUTPUTS = []  # 이번 실행에서 저장한 파일. CLI의 결과 목록에 쓴다.
 
 
 def raster(svg, paper=None):
@@ -555,7 +555,7 @@ def export(file, svg, paper=None):
     finally:
         staged.unlink(missing_ok=True)
     primary = compressed if webp else image
-    OUTPUTS.append((primary, out))
+    OUTPUTS.append({"image": primary, "source": out})
     print("만화", primary, "원본", out)
     return primary
 
